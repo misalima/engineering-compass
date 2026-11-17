@@ -29,6 +29,9 @@ it("validates real calendar dates, optional text and safe reference schemes", ()
 });
 it("limits career input to implemented paths and deduplicates tool choices", () => {
   expect(
+    profileInput.parse({ ...DEFAULT_PROFILE, stackTools: ["AWS", "Docker"] }).stackTools,
+  ).toEqual(["AWS", "Docker"]);
+  expect(
     profileInput.parse({ ...DEFAULT_PROFILE, stackTools: ["Docker", "Docker"] })
       .stackTools,
   ).toEqual(["Docker"]);

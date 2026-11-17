@@ -1,7 +1,7 @@
 {
-  "version": "2.1",
+  "version": "2.2",
   "competencyStandardVersion": "1.1",
-  "reviewedAt": "2026-10-18",
+  "reviewedAt": "2026-11-17",
   "sources": [
     {
       "id": "sfia",
@@ -132,6 +132,66 @@
       "id": "mdn-collections",
       "title": "MDN — Keyed collections",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+    },
+    {
+      "id": "aws-iam",
+      "title": "AWS — IAM security best practices",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    },
+    {
+      "id": "aws-budgets",
+      "title": "AWS — Managing costs with Budgets",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+    },
+    {
+      "id": "aws-vpc",
+      "title": "AWS — Amazon VPC fundamentals",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+    },
+    {
+      "id": "aws-compute",
+      "title": "AWS — Choosing a compute service",
+      "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html"
+    },
+    {
+      "id": "aws-lambda",
+      "title": "AWS — Lambda and API Gateway",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html"
+    },
+    {
+      "id": "aws-ecs",
+      "title": "AWS — Amazon ECS and Fargate",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+    },
+    {
+      "id": "aws-rds",
+      "title": "AWS — Getting started with RDS",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.html"
+    },
+    {
+      "id": "aws-s3",
+      "title": "AWS — S3 security best practices",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+    },
+    {
+      "id": "aws-cloudwatch",
+      "title": "AWS — CloudWatch logs, metrics and alarms",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+    },
+    {
+      "id": "aws-cloudformation",
+      "title": "AWS — Infrastructure with CloudFormation",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+    },
+    {
+      "id": "aws-secrets",
+      "title": "AWS — Secrets Manager",
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+    },
+    {
+      "id": "aws-oidc",
+      "title": "AWS — IAM roles for OIDC federation and GitHub Actions",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html"
     }
   ],
   "topics": [
@@ -1582,7 +1642,7 @@
       "code": "topic.database-evolution",
       "domainCode": "domain.databases-sql",
       "title": "Migrations, backfills and recovery",
-      "scope": "Compatible schema changes, resumable backfills and verified backup restoration.",
+      "scope": "Compatible schema changes, resumable backfills and verified backup restoration. AWS practice: RDS for PostgreSQL and recovery.",
       "milestone": "mid",
       "competencyCodes": [
         "competency.databases-sql.create-execute-migration-compatibility-locking",
@@ -1590,7 +1650,8 @@
         "competency.databases-sql.create-database-backup-restore-separate"
       ],
       "sourceIds": [
-        "postgres"
+        "postgres",
+        "aws-rds"
       ],
       "subtopics": [
         {
@@ -1612,6 +1673,10 @@
         {
           "code": "topic.database-evolution.verifying-recovery-and-data-integrity",
           "title": "Verifying recovery and data integrity"
+        },
+        {
+          "code": "topic.database-evolution.aws-rds-postgresql-recovery",
+          "title": "Amazon RDS for PostgreSQL: private access, backups and restore"
         }
       ]
     },
@@ -1619,14 +1684,15 @@
       "code": "topic.storage-choice",
       "domainCode": "domain.databases-sql",
       "title": "Storage engines and Redis trade-offs",
-      "scope": "Relational, document, search, time-series and vector stores; cache eviction and failures.",
+      "scope": "Relational, document, search, time-series and vector stores; cache eviction and failures. AWS practice: S3 object storage and private access.",
       "milestone": "strong",
       "competencyCodes": [
         "competency.databases-sql.choose-among-relational-database-key",
         "competency.databases-sql.use-redis-equivalent-store-cache"
       ],
       "sourceIds": [
-        "postgres"
+        "postgres",
+        "aws-s3"
       ],
       "subtopics": [
         {
@@ -1648,6 +1714,10 @@
         {
           "code": "topic.storage-choice.eviction-policies-and-cache-failures",
           "title": "Eviction policies and cache failures"
+        },
+        {
+          "code": "topic.storage-choice.aws-s3-private-objects",
+          "title": "Amazon S3: private objects, presigned URLs and lifecycle rules"
         }
       ]
     },
@@ -2637,7 +2707,7 @@
       "code": "topic.containers",
       "domainCode": "domain.docker-ci-cd-infrastructure",
       "title": "Containers and local environments",
-      "scope": "Images, layers, builds, storage, networks, Compose and configuration.",
+      "scope": "Images, layers, builds, storage, networks, Compose and configuration. AWS practice: ECR and ECS/Fargate.",
       "milestone": "junior",
       "competencyCodes": [
         "competency.docker-ci-cd-infrastructure.create-minimal-non-root-reproducible",
@@ -2650,7 +2720,8 @@
       ],
       "sourceIds": [
         "docker",
-        "sre"
+        "sre",
+        "aws-ecs"
       ],
       "subtopics": [
         {
@@ -2672,6 +2743,10 @@
         {
           "code": "topic.containers.compose-and-local-service-configuration",
           "title": "Compose and local service configuration"
+        },
+        {
+          "code": "topic.containers.aws-ecr-ecs-fargate",
+          "title": "Amazon ECR + ECS/Fargate: publish an image and run a task"
         }
       ]
     },
@@ -2679,7 +2754,7 @@
       "code": "topic.continuous-delivery",
       "domainCode": "domain.docker-ci-cd-infrastructure",
       "title": "CI, deployments and rollback",
-      "scope": "Deterministic checks, immutable artifacts, deployment health and compatible rollback.",
+      "scope": "Deterministic checks, immutable artifacts, deployment health and compatible rollback. AWS practice: OIDC deployment roles and Secrets Manager.",
       "milestone": "junior",
       "competencyCodes": [
         "competency.docker-ci-cd-infrastructure.create-ci-pipeline-triggered-repository",
@@ -2691,7 +2766,9 @@
       ],
       "sourceIds": [
         "docker",
-        "sre"
+        "sre",
+        "aws-oidc",
+        "aws-secrets"
       ],
       "subtopics": [
         {
@@ -2713,14 +2790,22 @@
         {
           "code": "topic.continuous-delivery.rollback-and-schema-compatibility",
           "title": "Rollback and schema compatibility"
+        },
+        {
+          "code": "topic.continuous-delivery.aws-ci-oidc",
+          "title": "AWS deployments from CI with scoped OIDC roles"
+        },
+        {
+          "code": "topic.continuous-delivery.aws-secrets-manager",
+          "title": "AWS Secrets Manager: runtime secrets and access permissions"
         }
       ]
     },
     {
       "code": "topic.cloud-networking",
       "domainCode": "domain.docker-ci-cd-infrastructure",
-      "title": "Cloud networking and access",
-      "scope": "DNS, TLS, reverse proxies, cloud primitives and IAM.",
+      "title": "Cloud networking and access with AWS",
+      "scope": "DNS, TLS, reverse proxies and cloud primitives, applied with AWS IAM, VPC, EC2 and Lambda. Start with account access and cost controls.",
       "milestone": "mid",
       "competencyCodes": [
         "competency.docker-ci-cd-infrastructure.configure-required-dns-records-verify",
@@ -2731,9 +2816,18 @@
       ],
       "sourceIds": [
         "docker",
-        "sre"
+        "sre",
+        "aws-iam",
+        "aws-budgets",
+        "aws-vpc",
+        "aws-compute",
+        "aws-lambda"
       ],
       "subtopics": [
+        {
+          "code": "topic.cloud-networking.aws-account-regions-and-budgets",
+          "title": "AWS account: regions, root MFA and budget alerts"
+        },
         {
           "code": "topic.cloud-networking.dns-and-tls-at-deployment-boundaries",
           "title": "DNS and TLS at deployment boundaries"
@@ -2753,6 +2847,22 @@
         {
           "code": "topic.cloud-networking.network-exposure-and-private-connectivity",
           "title": "Network exposure and private connectivity"
+        },
+        {
+          "code": "topic.cloud-networking.aws-iam-temporary-credentials",
+          "title": "AWS IAM: role policies and temporary credentials"
+        },
+        {
+          "code": "topic.cloud-networking.aws-vpc-subnets-security-groups",
+          "title": "AWS VPC: subnets, routes and security groups"
+        },
+        {
+          "code": "topic.cloud-networking.aws-ec2-service-runtime",
+          "title": "Amazon EC2: run a service and manage its lifecycle"
+        },
+        {
+          "code": "topic.cloud-networking.aws-lambda-api-gateway",
+          "title": "AWS Lambda + API Gateway: request handling and limits"
         }
       ]
     },
@@ -2760,7 +2870,7 @@
       "code": "topic.infrastructure-changes",
       "domainCode": "domain.docker-ci-cd-infrastructure",
       "title": "Infrastructure as code and safe rollout",
-      "scope": "Declarative state, orchestration basics, feature flags and rollout strategy.",
+      "scope": "Declarative state, orchestration basics, feature flags and rollout strategy. AWS practice: CloudFormation stacks, change sets and cleanup.",
       "milestone": "strong",
       "competencyCodes": [
         "competency.docker-ci-cd-infrastructure.describe-infrastructure-declarative-reviewable-repeatable",
@@ -2770,7 +2880,8 @@
       ],
       "sourceIds": [
         "docker",
-        "sre"
+        "sre",
+        "aws-cloudformation"
       ],
       "subtopics": [
         {
@@ -2792,6 +2903,14 @@
         {
           "code": "topic.infrastructure-changes.rolling-and-canary-deployments",
           "title": "Rolling and canary deployments"
+        },
+        {
+          "code": "topic.infrastructure-changes.aws-cloudformation-stacks",
+          "title": "AWS CloudFormation: templates, stacks and dependencies"
+        },
+        {
+          "code": "topic.infrastructure-changes.aws-cloudformation-change-sets",
+          "title": "AWS CloudFormation: review change sets and clean up resources"
         }
       ]
     },
@@ -2799,7 +2918,7 @@
       "code": "topic.structured-logs",
       "domainCode": "domain.observability-reliability",
       "title": "Structured logs and request correlation",
-      "scope": "Useful log fields/levels, correlation IDs and tracing a request through logs.",
+      "scope": "Useful log fields/levels, correlation IDs and tracing a request through logs. AWS practice: CloudWatch Logs queries and retention.",
       "milestone": "junior",
       "competencyCodes": [
         "competency.observability-reliability.produce-machine-parseable-logs-timestamp",
@@ -2809,7 +2928,8 @@
       ],
       "sourceIds": [
         "otel",
-        "sre"
+        "sre",
+        "aws-cloudwatch"
       ],
       "subtopics": [
         {
@@ -2831,6 +2951,10 @@
         {
           "code": "topic.structured-logs.redacting-secrets-and-personal-data",
           "title": "Redacting secrets and personal data"
+        },
+        {
+          "code": "topic.structured-logs.aws-cloudwatch-logs",
+          "title": "Amazon CloudWatch Logs: retention and request-ID queries"
         }
       ]
     },
@@ -2838,7 +2962,7 @@
       "code": "topic.service-telemetry",
       "domainCode": "domain.observability-reliability",
       "title": "Metrics, traces and operational dashboards",
-      "scope": "Bounded labels, latency distributions, traffic, errors, saturation, tracing and alerts.",
+      "scope": "Bounded labels, latency distributions, traffic, errors, saturation, tracing and alerts. AWS practice: CloudWatch dashboards and alarms.",
       "milestone": "mid",
       "competencyCodes": [
         "competency.observability-reliability.choose-counter-gauge-histogram-metrics",
@@ -2852,7 +2976,8 @@
       ],
       "sourceIds": [
         "otel",
-        "sre"
+        "sre",
+        "aws-cloudwatch"
       ],
       "subtopics": [
         {
@@ -2878,6 +3003,10 @@
         {
           "code": "topic.service-telemetry.operational-dashboards-and-actionable-alerts",
           "title": "Operational dashboards and actionable alerts"
+        },
+        {
+          "code": "topic.service-telemetry.aws-cloudwatch-alarms",
+          "title": "Amazon CloudWatch: dashboards, alarms and missing data"
         }
       ]
     },

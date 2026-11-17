@@ -4,7 +4,7 @@ Reviewed: 2026-10-05. Canonical data: `src/growth/catalog-v2.json`.
 
 ## Purpose
 
-Track professional development: record what you studied, assess what you can do, compare that evidence with a chosen career milestone, and identify the next useful topic. The product does not prescribe courses or generate learning activities.
+Track professional development: record what you studied, assess what you can do, compare that evidence with a chosen career milestone, and identify the next useful topic. The product does not prescribe courses or generate learning activities automatically. The roadmap can surface optional, curated project and communication prompts; these do not alter competency requirements.
 
 The v2 path organizes all 455 existing v1.1 competencies into 92 study topics across 24 domains. Existing competency codes and assessments remain valid. The v1.1 Standard is frozen as a reference; its old level ladder is not the personalized career path.
 

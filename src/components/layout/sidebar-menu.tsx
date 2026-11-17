@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { GitBranch } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { IconDepth, IconFolder, IconHistory, IconLibrary, IconOverview, IconRoute, IconSettings } from "@/components/icons";
 
 const navigation = [
   { label: "My compass", href: "/", icon: IconOverview, match: ["/"] },
+  { label: "Study roadmap", href: "/roadmap", icon: GitBranch, match: ["/roadmap"] },
   { label: "Study topics", href: "/topics", icon: IconLibrary, match: ["/topics"] },
   { label: "Study log", href: "/study-log", icon: IconHistory, match: ["/study-log"] },
   { label: "Career milestones", href: "/milestones", icon: IconRoute, match: ["/milestones"] },

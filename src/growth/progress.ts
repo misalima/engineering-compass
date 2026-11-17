@@ -46,6 +46,16 @@ const toolTopics: Record<string, string[]> = {
   Docker: ["topic.containers", "topic.continuous-delivery"],
   React: ["domain.frontend-literacy"],
   OpenTelemetry: ["domain.observability-reliability"],
+  AWS: [
+    "topic.cloud-networking",
+    "topic.containers",
+    "topic.continuous-delivery",
+    "topic.database-evolution",
+    "topic.storage-choice",
+    "topic.infrastructure-changes",
+    "topic.structured-logs",
+    "topic.service-telemetry",
+  ],
 };
 
 export function buildGrowth(

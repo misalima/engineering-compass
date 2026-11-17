@@ -1,0 +1,512 @@
+{
+  "version": "1.0",
+  "reviewedAt": "2026-11-17",
+  "tracks": [
+    {
+      "id": "programming",
+      "title": "Programming & languages",
+      "groups": [
+        {
+          "id": "programming-0",
+          "title": "Foundations",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.problem-solving"
+            },
+            {
+              "code": "topic.memory"
+            },
+            {
+              "code": "topic.debugging"
+            },
+            {
+              "code": "topic.collections"
+            },
+            {
+              "code": "topic.data-correctness"
+            },
+            {
+              "code": "topic.traversal"
+            }
+          ]
+        },
+        {
+          "id": "programming-1",
+          "title": "Go",
+          "stack": "go",
+          "topics": [
+            {
+              "code": "topic.go-modeling"
+            },
+            {
+              "code": "topic.go-tooling"
+            },
+            {
+              "code": "topic.go-errors"
+            },
+            {
+              "code": "topic.go-services"
+            },
+            {
+              "code": "topic.go-concurrency"
+            }
+          ]
+        },
+        {
+          "id": "programming-2",
+          "title": "TypeScript / Node.js",
+          "stack": "typescript",
+          "topics": [
+            {
+              "code": "topic.typescript-contracts"
+            },
+            {
+              "code": "topic.node-dependencies"
+            },
+            {
+              "code": "topic.node-async"
+            },
+            {
+              "code": "topic.node-services"
+            }
+          ]
+        },
+        {
+          "id": "programming-3",
+          "title": "Python",
+          "stack": "python",
+          "topics": [
+            {
+              "code": "topic.python-basics"
+            },
+            {
+              "code": "topic.python-services"
+            },
+            {
+              "code": "topic.python-data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "Tools & environment",
+      "groups": [
+        {
+          "id": "workflow-0",
+          "title": "Terminal & runtime",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.shell"
+            },
+            {
+              "code": "topic.processes"
+            },
+            {
+              "code": "topic.runtime-operations"
+            }
+          ]
+        },
+        {
+          "id": "workflow-1",
+          "title": "Git & collaboration",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.git-changes"
+            },
+            {
+              "code": "topic.git-collaboration"
+            },
+            {
+              "code": "topic.git-release"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Engineering practice",
+      "groups": [
+        {
+          "id": "practice-0",
+          "title": "Design & code quality",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.cohesion"
+            },
+            {
+              "code": "topic.boundaries"
+            },
+            {
+              "code": "topic.refactoring"
+            }
+          ]
+        },
+        {
+          "id": "practice-1",
+          "title": "Testing",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.test-behavior"
+            },
+            {
+              "code": "topic.test-isolation"
+            },
+            {
+              "code": "topic.test-integration"
+            }
+          ]
+        },
+        {
+          "id": "practice-2",
+          "title": "Product & professional practice",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.requirements"
+            },
+            {
+              "code": "topic.collaboration"
+            },
+            {
+              "code": "topic.scope-tradeoffs"
+            },
+            {
+              "code": "topic.feature-ownership"
+            },
+            {
+              "code": "topic.technical-communication"
+            }
+          ]
+        },
+        {
+          "id": "practice-3",
+          "title": "Engineering with AI",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.ai-assisted-work"
+            },
+            {
+              "code": "topic.ai-assisted-judgment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Databases & SQL",
+      "groups": [
+        {
+          "id": "data-0",
+          "title": "Data foundations",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.relational-modeling"
+            },
+            {
+              "code": "topic.sql-queries"
+            },
+            {
+              "code": "topic.transactions"
+            }
+          ]
+        },
+        {
+          "id": "data-1",
+          "title": "Querying & performance",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.query-performance"
+            },
+            {
+              "code": "topic.advanced-sql"
+            }
+          ]
+        },
+        {
+          "id": "data-2",
+          "title": "Evolution & storage",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.database-evolution"
+            },
+            {
+              "code": "topic.database-concurrency"
+            },
+            {
+              "code": "topic.storage-choice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "title": "HTTP, APIs & frontend",
+      "groups": [
+        {
+          "id": "web-0",
+          "title": "HTTP & APIs",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.http-basics"
+            },
+            {
+              "code": "topic.network-transport"
+            },
+            {
+              "code": "topic.api-contracts"
+            },
+            {
+              "code": "topic.browser-http"
+            },
+            {
+              "code": "topic.api-resilience"
+            },
+            {
+              "code": "topic.api-streaming"
+            }
+          ]
+        },
+        {
+          "id": "web-1",
+          "title": "Frontend literacy",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.web-interface"
+            },
+            {
+              "code": "topic.frontend-data"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "Concurrency & systems",
+      "groups": [
+        {
+          "id": "systems-0",
+          "title": "Concurrent tasks",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.task-lifecycle"
+            },
+            {
+              "code": "topic.synchronization"
+            },
+            {
+              "code": "topic.bounded-work"
+            }
+          ]
+        },
+        {
+          "id": "systems-1",
+          "title": "Distributed systems",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.remote-failures"
+            },
+            {
+              "code": "topic.consistency"
+            },
+            {
+              "code": "topic.queues"
+            },
+            {
+              "code": "topic.distributed-workflows"
+            },
+            {
+              "code": "topic.distributed-tradeoffs"
+            }
+          ]
+        },
+        {
+          "id": "systems-2",
+          "title": "Architecture",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.architecture-requirements"
+            },
+            {
+              "code": "topic.modular-architecture"
+            },
+            {
+              "code": "topic.service-boundaries"
+            },
+            {
+              "code": "topic.scaling"
+            },
+            {
+              "code": "topic.resilient-design"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "title": "Security & production",
+      "groups": [
+        {
+          "id": "operations-0",
+          "title": "Security",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.input-security"
+            },
+            {
+              "code": "topic.access-control"
+            },
+            {
+              "code": "topic.web-security"
+            },
+            {
+              "code": "topic.identity-providers"
+            },
+            {
+              "code": "topic.data-security"
+            },
+            {
+              "code": "topic.security-operations"
+            }
+          ]
+        },
+        {
+          "id": "operations-1",
+          "title": "Delivery & infrastructure",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.continuous-delivery"
+            },
+            {
+              "code": "topic.containers"
+            },
+            {
+              "code": "topic.cloud-networking"
+            },
+            {
+              "code": "topic.infrastructure-changes"
+            }
+          ]
+        },
+        {
+          "id": "operations-2",
+          "title": "Observability & reliability",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.structured-logs"
+            },
+            {
+              "code": "topic.service-objectives"
+            },
+            {
+              "code": "topic.service-telemetry"
+            },
+            {
+              "code": "topic.incident-response"
+            }
+          ]
+        },
+        {
+          "id": "operations-3",
+          "title": "Performance",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.performance-measurement"
+            },
+            {
+              "code": "topic.performance-improvements"
+            }
+          ]
+        },
+        {
+          "id": "operations-4",
+          "title": "Maintenance & evolution",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.safe-maintenance"
+            },
+            {
+              "code": "topic.system-evolution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI integration",
+      "groups": [
+        {
+          "id": "ai-0",
+          "title": "First integrations",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.responsible-ai"
+            },
+            {
+              "code": "topic.model-integration"
+            },
+            {
+              "code": "topic.ai-evaluation"
+            },
+            {
+              "code": "topic.model-operations"
+            }
+          ]
+        },
+        {
+          "id": "ai-1",
+          "title": "Tools & retrieval",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.tool-use"
+            },
+            {
+              "code": "topic.retrieval"
+            }
+          ]
+        },
+        {
+          "id": "ai-2",
+          "title": "Agents & routing",
+          "stack": null,
+          "topics": [
+            {
+              "code": "topic.bounded-agents"
+            },
+            {
+              "code": "topic.ai-routing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

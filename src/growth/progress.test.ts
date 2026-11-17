@@ -129,6 +129,20 @@ describe("career progression", () => {
     expect(withDocker.focus?.code).toBe("topic.containers");
     expect(noTools.focus?.requiredAt).toBe("junior");
   });
+  it("uses AWS to prioritize relevant study without changing milestone requirements", () => {
+    const baseline = run();
+    // Clear earlier gaps; leave one cloud topic and an unrelated mid-level topic open.
+    const remaining = new Set(["topic.cloud-networking", "topic.query-performance"]);
+    const assessments = baseline.topics
+      .filter((t) => !remaining.has(t.code))
+      .flatMap((t) => t.competencyCodes.map((code) => mastered(code)));
+    const neutral = run(assessments, [], { ...profile, stackTools: [] });
+    const aws = run(assessments, [], { ...profile, stackTools: ["AWS"] });
+    expect(aws.focus?.code).toBe("topic.cloud-networking");
+    expect(aws.target.total).toBe(neutral.target.total);
+    expect(aws.target.done).toBe(neutral.target.done);
+    expect(aws.current?.id).toBe(neutral.current?.id);
+  });
   it("finishes cleanly without an empty-path promotion or phantom recommendation", () => {
     const all = catalog.topics.flatMap((t) =>
       t.competencyCodes.map((c) => mastered(c)),

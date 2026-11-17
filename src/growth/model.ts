@@ -17,6 +17,7 @@ export const STACK_TOOLS = [
   "Docker",
   "React",
   "OpenTelemetry",
+  "AWS",
 ] as const;
 export type CareerProfile = {
   goal: keyof typeof GOALS;

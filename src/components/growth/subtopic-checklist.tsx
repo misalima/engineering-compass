@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { IconCheck } from "@/components/icons";
 import { setSubtopicStudiedAction } from "@/app/(app)/topics/actions";
 
@@ -16,6 +16,7 @@ export function SubtopicChecklist({
   subtopics,
   completions,
 }: Props) {
+  const id = useId();
   const [saved, setSaved] = useState(completions);
   const [seen, setSeen] = useState(completions);
   const [pending, startTransition] = useTransition();
@@ -72,12 +73,12 @@ export function SubtopicChecklist({
 
   return (
     <section
-      aria-labelledby="study-checklist-title"
+      aria-labelledby={`${id}-study-checklist-title`}
       className="min-w-0 border-t-2 border-accent pt-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2
-          id="study-checklist-title"
+          id={`${id}-study-checklist-title`}
           className="font-display text-xl font-semibold tracking-tight"
         >
           What to study
@@ -108,7 +109,7 @@ export function SubtopicChecklist({
                   aria-label={subtopic.title}
                   aria-describedby={
                     dates.has(subtopic.code)
-                      ? `studied-${subtopic.code}`
+                      ? `${id}-studied-${subtopic.code}`
                       : undefined
                   }
                   checked={dates.has(subtopic.code)}
@@ -133,7 +134,7 @@ export function SubtopicChecklist({
                 </span>
                 {dates.has(subtopic.code) ? (
                   <span
-                    id={`studied-${subtopic.code}`}
+                    id={`${id}-studied-${subtopic.code}`}
                     className="mt-1 block text-xs text-ink-muted"
                   >
                     Studied{" "}

@@ -62,3 +62,7 @@ export async function setSubtopicStudied(input: unknown) {
 export async function getSubtopicStudyCounts() {
   return repo.subtopicStudyCounts(await ownerDb());
 }
+
+export async function getRoadmapCompletions() {
+  return repo.listSubtopicCompletions(await ownerDb());
+}
