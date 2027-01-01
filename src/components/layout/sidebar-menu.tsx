@@ -1,26 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { GitBranch } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { IconDepth, IconFolder, IconHistory, IconLibrary, IconOverview, IconRoute, IconSettings } from "@/components/icons";
+import { IconLibrary, IconOverview, IconSettings } from "@/components/icons";
 
 const navigation = [
-  { label: "My compass", href: "/", icon: IconOverview, match: ["/"] },
-  { label: "Study roadmap", href: "/roadmap", icon: GitBranch, match: ["/roadmap"] },
-  { label: "Study topics", href: "/topics", icon: IconLibrary, match: ["/topics"] },
-  { label: "Study log", href: "/study-log", icon: IconHistory, match: ["/study-log"] },
-  { label: "Career milestones", href: "/milestones", icon: IconRoute, match: ["/milestones"] },
-  { label: "Standard reference", href: "/domains", icon: IconDepth, match: ["/domains", "/competencies", "/levels", "/experiences", "/depth-gates", "/depth-criteria"] },
-  { label: "Projects & evidence", href: "/projects", icon: IconFolder, match: ["/projects"] },
-  { label: "Assessment history", href: "/history", icon: IconHistory, match: ["/history"] },
+  { label: "Path", href: "/", icon: IconOverview, match: ["/", "/path"] },
+  { label: "All topics", href: "/topics", icon: IconLibrary, match: ["/topics"] },
   { label: "Settings", href: "/settings", icon: IconSettings, match: ["/settings"] },
 ] as const;
 
 const isActive = (pathname: string, match: readonly string[]) =>
-  match.some((m) => (m === "/" ? pathname === "/" : pathname === m || pathname.startsWith(`${m}/`)));
+  match.some((m) =>
+    m === "/"
+      ? pathname === "/" || pathname.startsWith("/path/")
+      : pathname === m || pathname.startsWith(`${m}/`),
+  );
 
-export const sectionFor = (pathname: string) => navigation.find((item) => isActive(pathname, item.match));
+export const sectionFor = (pathname: string) =>
+  navigation.find((item) => isActive(pathname, item.match));
 
 export function SidebarMenu({ label }: { label: string }) {
   const pathname = usePathname();

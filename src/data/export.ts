@@ -1,10 +1,13 @@
 import "server-only";
 import { listSubtopicCompletions, allStudies, loadCareerProfile, studySummaries, growthAssessments } from "@/db/growth";
+import { listPathProgress } from "@/db/path";
 import { GROWTH_CATALOG } from "@/growth/catalog";
 import { buildGrowth } from "@/growth/progress";
 import { GOALS, STACKS, MILESTONE_INFO } from "@/growth/model";
 import { listProjects } from "@/db/projects";
 import { listAllEvents, type AssessmentDetail } from "@/db/queries";
+import { listTopics } from "@/path/catalog";
+import { PATH_MODULES } from "@/path/modules";
 import { INTEGRATED_APP, STATUS_LABEL, LEVEL_NAME } from "@/progression";
 import { ownerDb } from "./auth";
 import { getOverview } from "./standard";
@@ -12,7 +15,7 @@ import { getOverview } from "./standard";
 export async function exportData() {
   const db = await ownerDb();
   const { versionId, standard, details, progress } = await getOverview();
-  const [projects, events, studies, careerProfile, summaries, growthDetails, subtopicCompletions] = await Promise.all([listProjects(db), listAllEvents(db), allStudies(db), loadCareerProfile(db), studySummaries(db), growthAssessments(db, versionId), listSubtopicCompletions(db)]);
+  const [projects, events, studies, careerProfile, summaries, growthDetails, subtopicCompletions, pathProgress] = await Promise.all([listProjects(db), listAllEvents(db), allStudies(db), loadCareerProfile(db), studySummaries(db), growthAssessments(db, versionId), listSubtopicCompletions(db), listPathProgress(db)]);
   const career = buildGrowth(GROWTH_CATALOG, careerProfile, growthDetails, summaries.map((s) => ({ ...s, lastStudiedOn: s.lastStudiedOn! })));
   const entries = (m: Map<string, AssessmentDetail>) => [...m].map(([code, a]) => ({ code, ...a }));
   return {
@@ -29,6 +32,20 @@ export async function exportData() {
     careerMilestones: career.milestones.map(({ id, title, done, total, evidenced, complete }) => ({ id, title, done, total, evidenced, complete })),
     pathSnapshot: GROWTH_CATALOG,
     standardSnapshot: standard,
+    /** New linear path progress (starts empty; independent of legacy study/assessment state). */
+    linearPathProgress: pathProgress,
+  };
+}
+
+/** Compact export of the new linear path only. */
+export async function exportPathProgress() {
+  const db = await ownerDb();
+  const pathProgress = await listPathProgress(db);
+  return {
+    exportedAt: new Date().toISOString(),
+    modules: PATH_MODULES.map(({ id, title, topicIds }) => ({ id, title, topicIds })),
+    topics: listTopics().map(({ id, title, moduleId }) => ({ id, title, moduleId })),
+    progress: pathProgress,
   };
 }
 
