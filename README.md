@@ -1,13 +1,8 @@
 # Engineering Compass
 
-Personal professional-development tracker, published at [skills.misaellima.com](https://skills.misaellima.com).
+Personal interview study path, published at [skills.misaellima.com](https://skills.misaellima.com).
 
-- Career path v2: [topics, milestones and research](docs/standard/career-path-v2.md)
-- Study roadmap: [order, parallel tracks and research](docs/learning-roadmap.md)
-- Roadmap interface: [List and Map behavior](docs/learning-roadmap-ux.md)
-- Architecture: [boundaries, cache and rollout](docs/architecture.md)
-- Original Standard: [docs/standard/standard-v1.1.md](docs/standard/standard-v1.1.md)
-- Implementation plan: [docs/roadmap.md](docs/roadmap.md)
+The app is a **linear Path**: ordered modules and topics, each with three progress states (Not started / Studying / Mastered), plus Settings. Legacy compass data (assessments, study log, milestones, projects) stays in the database and can be exported from Settings — it is no longer shown in the main UI.
 
 ```bash
 pnpm install
@@ -16,39 +11,91 @@ pnpm db:migrate && pnpm db:seed
 pnpm dev
 ```
 
+Local browser verification without GitHub/Neon (never use in production):
+
+```bash
+# in .env.local
+AUTH_SECRET=dev-secret
+AUTH_DEV_BYPASS=1
+DEV_USE_PGLITE=1
+AUTH_OWNER_GITHUB_ID=0
+```
+
 ## Scripts
 
 - `pnpm test`: unit and integration tests (Vitest)
 - `pnpm typecheck`, `pnpm lint`
 - `pnpm db:generate`: create a migration after editing `src/db/schema.ts`
 - `pnpm db:migrate`: apply migrations
-- `pnpm db:seed`: load Standard v1.1 + career path v2 topics, subtopics and links (idempotent)
+- `pnpm db:seed`: load Standard v1.1 + legacy career path catalog (idempotent; kept for export/history)
 
 ## Structure
 
-- `src/growth/`: career goals, topics, milestones, validation and pure recommendation rules
-- `src/standard/`: frozen seed (`standard-v1.1.json`) and its schema
-- `src/progression/`: pure level, domain, and metric rules
+- `src/path/`: linear path modules, next-step logic, and **topic mini-course content**
+- `src/growth/`, `src/standard/`, `src/progression/`, `src/roadmap/`: legacy catalog and rules (still used by export and tests; not primary UI)
 - `src/db/`: Drizzle schema, client, and query functions (take a `db`, no auth, tested on PGlite)
-- `src/data/`: server-only data access layer; checks the owner, then calls `src/db/`. Pages, components, actions, and route handlers only import this (enforced by ESLint)
-- `src/app/`: routes and thin Server Actions (validate → `src/data/` → invalidate owner views); everything except `/login` requires the owner session
-- `src/components/`, `src/lib/`: UI and pure helpers (validation, links, owner check)
-- `src/styles/tokens.css`: color tokens as `light-dark(light, dark)`; the theme (system, light, dark) is a `theme` cookie read by the root layout. Wrap always-dark areas (the Depth Gate images) in `.scheme-dark`
+- `src/data/`: server-only data access layer; checks the owner, then calls `src/db/`
+- `src/app/`: routes and Server Actions — primary UI is `/` (Path), `/path/[topicId]`, `/topics`, `/settings`
+- `src/components/`, `src/lib/`: UI and pure helpers
+- `src/styles/tokens.css`: color tokens as `light-dark(light, dark)`
 
-## Study checklist (path v2.2)
+## Editing path topic content
 
-All 92 topics have curated study units (489 in total). Topic pages put the checklist before practical assessments. Checking a unit records a study dated in the browser's local calendar; unchecking removes current coverage but preserves historical studies. Notes and links can be edited in Study history. Checklist progress never grants a competency or advances a career milestone. The JSON/Markdown exports include checklist progress.
+Each topic is one TypeScript file under `src/path/topics/`. The ordered modules live in `src/path/modules.ts`. Types are in `src/path/types.ts`. After adding a file, import it from `src/path/catalog.ts` and list its `id` in the right module’s `topicIds`.
 
-The subtopics refine each topic's existing scope and inherit its primary references. Collection details were checked against the Python Tutorial and MDN collections documentation. Codes identify study units independently of wording or order: preserve codes when changing a label, and give a new code to a new learning unit.
+### Schema (render order on the topic page)
 
-Before deploying this version, run `pnpm db:migrate` then `pnpm db:seed` against **each intended Neon branch**, including production. The new migration adds `study_subtopics` and `subtopic_completions`; it preserves existing studies and assessments. Deploying application code does not migrate a different database branch automatically. Set `DATABASE_URL` and `DATABASE_URL_UNPOOLED` to the same intended branch for these commands; explicit process environment variables take precedence over local env files.
+1. `reading` — long-form Markdown. Split into short chapters with `##` headings (the page builds a table of contents from those headings; code fences are fine).
+2. `sources` — `{ title, author, url, type: "doc" | "book" | "article" | "talk" }[]` (leave `[]` until researched; do not invent URLs).
+3. `videos` — `{ title, channel, url, duration? }[]` (leave `[]` until researched).
+4. `interviewQuestion` — `{ question, tips }` (English question; Portuguese “Dicas pra responder” verbatim when the topic maps to a sourced interview question).
+5. `followUps` — `{ question, answerOutline }[]` (collapsible on the page; leave `[]` until researched).
+6. `exercise` — Markdown hands-on task.
+7. `checklist` — 3–8 `{ id, label }` items defining “Mastered”.
 
-## Study roadmap
+Also set:
 
-`/roadmap` provides List and Map views of all 92 topics across eight tracks. The versioned display sequences and partial/parallel relations live in `src/roadmap/`; they do not change career milestone requirements. The map uses a connected branching diagram with compact title-only nodes, visible routes, and additional partial dependencies for the selected topic. List view reuses the existing owner-protected study checklist and revalidation flow.
+- `status: "draft" | "researched"` — editorial readiness of the mini-course (separate from the learner’s Not started / Studying / Mastered progress in the database).
+- `id`, `moduleId`, `title`, `summary`
+- optional `sourceQuestion` (1–30) when the topic maps to the interview pack
 
-UI preferences (view, selected topic, expanded sections and tracks) are remembered locally. New mobile sessions start in List; Map focuses on one track on mobile and up to three on desktop. No schema migration or seed is needed for this page. Existing study/ability data is read through `src/data/growth.ts`; no notes or evidence bodies are sent to the roadmap client.
+### Example
 
-Optional build-and-explain checkpoints live in `src/roadmap/checkpoints.ts`: CLI, persistent API, reliable writes, deployment/observability, and a small evaluated AI feature. Each offers a small project scope, result checks, related knowledge and two post/video ideas. The map attaches them as optional leaves; List view inserts them after their relevant topic. See [checkpoint behavior](docs/learning-roadmap-checkpoints.md). These suggestions do not create assessment or publication actions and need no migration.
+```ts
+import type { PathTopic } from "../types";
 
-AWS focus adds 14 explicit study units across existing cloud, deployment, storage and observability topics, plus an optional AWS deployment checkpoint. Select AWS under Tools to prioritize in your career profile. See [AWS study path](docs/research/aws-study-path.md) for order, scope and official sources. This is an additive catalog seed, not a schema migration.
+export const topic: PathTopic = {
+  id: "nestjs-di-scopes-lifecycle",
+  moduleId: "node-nestjs",
+  title: "Dependency injection, provider scopes and lifecycle hooks",
+  summary: "Singleton vs request scope, and shutdown hooks that close DB/queues.",
+  status: "draft",
+  reading: `## What this topic covers
+
+Short placeholder while sources are researched.`,
+  sources: [],
+  videos: [],
+  interviewQuestion: {
+    question: "How do NestJS dependency injection and lifecycle hooks work...?",
+    tips: `- Explica primeiro o padrão: por padrão, tudo no NestJS é **Singleton**.`,
+  },
+  followUps: [],
+  exercise: `## Exercise
+
+Sketch a singleton service and a request-scoped provider; compare constructor counts.`,
+  checklist: [
+    { id: "c1", label: "Explain why Nest defaults to singleton providers" },
+    { id: "c2", label: "Describe the cost of Scope.REQUEST" },
+    { id: "c3", label: "Name the main lifecycle hooks" },
+  ],
+  sourceQuestion: 4,
+};
+```
+
+When a topic is researched from official docs / books / talks, fill `reading`, `sources`, `videos`, and `followUps`, then set `status: "researched"`. Empty `sources`, `videos`, and `followUps` stay hidden in the UI. Draft topics show a subtle “Draft content, being researched” badge.
+
+Learner progress (`path_topic_progress`) is additive in Postgres and starts empty; it does not migrate or overwrite legacy assessment/study tables. Use **Export old progress (JSON)** in Settings for the legacy data.
+
+## Legacy reference docs
+
+Older roadmap/standard docs remain under `docs/` for history. The primary product surface is the linear Path described above.

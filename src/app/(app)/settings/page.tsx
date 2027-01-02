@@ -1,33 +1,67 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { MainContentContainer } from "@/components/layout/main-content-container";
+import { signOut } from "@/auth";
 import { ThemeSelect } from "@/components/theme-select";
-import { PageHeader, Section } from "@/components/ui/page-header";
-import { getCareerProfile } from "@/data/growth";
-import { CareerForm } from "@/components/growth/forms";
-import { getActiveStandard } from "@/data/standard";
 import { parseTheme } from "@/lib/theme";
 
 export const metadata: Metadata = { title: "Settings" };
 
+function SignOut() {
+  return (
+    <form
+      action={async () => {
+        "use server";
+        await signOut({ redirectTo: "/login" });
+      }}
+    >
+      <button className="btn btn-secondary" type="submit">
+        Sign out
+      </button>
+    </form>
+  );
+}
+
 export default async function SettingsPage() {
-  const [{ standard }, cookieStore, profile] = await Promise.all([getActiveStandard(), cookies(), getCareerProfile()]);
+  const cookieStore = await cookies();
   const theme = parseTheme(cookieStore.get("theme")?.value);
 
   return (
-    <MainContentContainer>
-      <PageHeader title="Settings" description={`Tracking ${standard.track}, Standard v${standard.version}.`} />
-      <Section title="Your career path"><CareerForm profile={profile} /></Section>
-      <Section title="Appearance">
-        <ThemeSelect initial={theme} />
-      </Section>
-      <Section title="Export">
-        <p className="mb-4 max-w-[60ch] text-sm text-ink-secondary">Download everything you recorded: career preferences, study history, assessments, notes, evidence, and projects.</p>
-        <div className="flex flex-wrap gap-3">
-          <a href="/export/json" download className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-line-strong px-4 text-sm font-semibold text-ink hover:bg-surface-active">JSON</a>
-          <a href="/export/markdown" download className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-line-strong px-4 text-sm font-semibold text-ink hover:bg-surface-active">Markdown</a>
+    <main className="wrap">
+      <div className="path-head">
+        <div>
+          <h1>Settings</h1>
+          <p>Appearance and exports for this private workspace.</p>
         </div>
-      </Section>
-    </MainContentContainer>
+      </div>
+
+      <section className="block" style={{ marginTop: 12 }}>
+        <h2>Appearance</h2>
+        <ThemeSelect initial={theme} />
+      </section>
+
+      <section className="block">
+        <h2>Export</h2>
+        <p className="sub">
+          Download the legacy compass data that still lives in the database, or
+          export linear path progress separately.
+        </p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <a className="btn btn-secondary" href="/export/json" download>
+            Export old progress (JSON)
+          </a>
+          <a className="btn btn-secondary" href="/export/markdown" download>
+            Export old progress (Markdown)
+          </a>
+          <a className="btn btn-secondary" href="/export/path-json" download>
+            Export path progress (JSON)
+          </a>
+        </div>
+      </section>
+
+      <section className="block">
+        <h2>Account</h2>
+        <SignOut />
+      </section>
+    </main>
   );
 }

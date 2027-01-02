@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/compass.css";
 
 @layer base {
   * {
@@ -32,7 +33,10 @@
     overflow-x: clip;
     background: var(--canvas);
     color: var(--ink);
-    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-source-sans), "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -69,9 +73,10 @@
 
   h1,
   h2,
-  h3 {
-    font-family: var(--font-plex-sans), ui-sans-serif, sans-serif;
-    letter-spacing: -0.025em;
+  h3,
+  h4 {
+    font-family: var(--font-source-sans), "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+    letter-spacing: 0;
   }
 
   ::selection {

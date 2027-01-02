@@ -6,95 +6,74 @@
 
 :root,
 .scheme-dark {
-  /* Brand bridge: update this small set when the portfolio identity evolves. light-dark(light, dark) */
-  --brand-canvas: light-dark(#f5f7f6, #08090a);
-  --brand-panel: light-dark(#ffffff, #0d1413);
-  --brand-panel-raised: light-dark(#eef3f2, #12201e);
-  --brand-ink: light-dark(#111716, #ececee);
-  --brand-muted: light-dark(#525c5a, #a8abb0);
-  --brand-faint: light-dark(#667170, #8f939a);
-  --brand-line: light-dark(#dfe5e3, #222827);
-  --brand-accent: light-dark(#0b766b, #70e8d8);
-  --brand-accent-strong: light-dark(#075c53, #9af0e4);
-  --brand-accent-ink: light-dark(#ffffff, #062421);
-
-  /* Product semantics: components depend on these, never on portfolio names. */
-  --canvas: var(--brand-canvas);
-  --surface-1: light-dark(#fafbfb, #0b100f);
-  --surface-2: var(--brand-panel);
-  --surface-3: var(--brand-panel-raised);
-  --surface-active: light-dark(#e4ecea, #172321);
-  --ink: var(--brand-ink);
-  --ink-secondary: light-dark(#2e3937, #b8c3c1);
-  --ink-muted: var(--brand-muted);
-  --ink-faint: var(--brand-faint);
-  --line: var(--brand-line);
-  --line-strong: light-dark(#c4cecb, #343d3b);
-  --accent: var(--brand-accent);
-  --accent-hover: light-dark(#075c53, #52cbbd);
-  --accent-strong: var(--brand-accent-strong);
-  --accent-ink: var(--brand-accent-ink);
-  --warning: light-dark(#8a5a00, #e8c270);
+  --canvas: light-dark(#f7f5f0, #141513);
+  --surface: light-dark(#fffefa, #1b1c19);
+  --surface-1: var(--canvas);
+  --surface-2: light-dark(#efece4, #232420);
+  --surface-3: light-dark(#e6e2d8, #2c2d28);
+  --surface-active: light-dark(#e3efec, #17302c);
+  --ink: light-dark(#1d1b17, #ece8df);
+  --ink-2: light-dark(#3b3832, #d2cdc2);
+  --ink-secondary: var(--ink-2);
+  --muted: light-dark(#66615a, #a8a399);
+  --ink-muted: var(--muted);
+  --faint: light-dark(#736e66, #948f86);
+  --ink-faint: var(--faint);
+  --line: light-dark(#e3dfd5, #2e2f2a);
+  --line-strong: light-dark(#cfc9bc, #43443d);
+  --accent: light-dark(#0b6b61, #6fd3c4);
+  --accent-hover: light-dark(#075249, #93e2d6);
+  --accent-strong: light-dark(#075249, #93e2d6);
+  --accent-ink: light-dark(#ffffff, #06231f);
+  --accent-soft: light-dark(#e3efec, #17302c);
+  --done: light-dark(#2f7d4f, #7cc79a);
+  --studying: light-dark(#9a5b00, #e3b364);
+  --studying-soft: light-dark(#f6ecd9, #332a1a);
+  --code-bg: light-dark(#1f2321, #0e0f0d);
+  --code-ink: #e6e3db;
+  --code-muted: light-dark(#a7a399, #9b978e);
+  --code-line: light-dark(#323734, #262824);
+  --warning: var(--studying);
   --danger: light-dark(#b8342a, #ff8f86);
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --shadow-raised: 0 18px 44px 8px light-dark(rgb(16 24 22 / 0.12), rgb(0 0 0 / 0.28));
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --r-sm: var(--radius-sm);
+  --r-md: var(--radius-md);
+  --r-lg: var(--radius-lg);
+  --measure: 66ch;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --sidebar-width: 15rem;
-  --content-max: 90rem;
+  --content-max: 1120px;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist);
-  --font-display: var(--font-plex-sans);
-  --font-mono: var(--font-geist-mono);
-  --text-micro: 0.58rem;
-  --text-label: 0.625rem;
+  --font-sans: var(--font-source-sans);
+  --font-display: var(--font-source-sans);
+  --font-mono: var(--font-jetbrains-mono);
   --color-canvas: var(--canvas);
   --color-surface-base: var(--surface-1);
-  --color-surface-panel: var(--surface-2);
-  --color-surface-raised: var(--surface-3);
+  --color-surface-panel: var(--surface);
+  --color-surface-raised: var(--surface-2);
   --color-surface-active: var(--surface-active);
   --color-surface-1: var(--surface-1);
-  --color-surface-2: var(--surface-2);
-  --color-surface-3: var(--surface-3);
+  --color-surface-2: var(--surface);
+  --color-surface-3: var(--surface-2);
   --color-ink: var(--ink);
-  --color-ink-secondary: var(--ink-secondary);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-  --color-muted: var(--ink-muted);
+  --color-ink-secondary: var(--ink-2);
+  --color-ink-muted: var(--muted);
+  --color-ink-faint: var(--faint);
+  --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-strong: var(--accent-strong);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-done: var(--done);
+  --color-studying: var(--studying);
+  --color-code-bg: var(--code-bg);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --animate-plot-route: plot-route 800ms var(--ease-out) both;
-  --animate-composer-in: composer-in 300ms var(--ease-out) both;
-
-  @keyframes plot-route {
-    from {
-      transform: scaleX(0.15);
-      filter: blur(2px);
-    }
-    to {
-      transform: scaleX(1);
-      filter: blur(0);
-    }
-  }
-
-  @keyframes composer-in {
-    from {
-      transform: translateX(2rem);
-      opacity: 0.2;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
 }

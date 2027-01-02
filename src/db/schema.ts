@@ -226,3 +226,13 @@ export const subtopicCompletions = pgTable("subtopic_completions", {
   studiedOn: date("studied_on").notNull(),
   createdAt: createdAt(),
 });
+
+/** Linear study-path progress. Additive only; does not replace legacy study/assessment tables. */
+export const pathTopicStatus = pgEnum("path_topic_status", ["not_started", "studying", "mastered"]);
+
+export const pathTopicProgress = pgTable("path_topic_progress", {
+  topicId: text("topic_id").primaryKey(),
+  status: pathTopicStatus("status").notNull().default("not_started"),
+  checkedItems: text("checked_items").array().notNull().default(sql`'{}'::text[]`),
+  updatedAt: updatedAt(),
+});
