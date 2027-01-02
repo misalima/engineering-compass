@@ -1,3 +1,5 @@
+import { Markdown } from "@/components/markdown";
+
 export function FollowUps({
   items,
 }: {
@@ -5,19 +7,20 @@ export function FollowUps({
 }) {
   if (items.length === 0) return null;
   return (
-    <ul className="grid gap-3">
+    <div className="fu">
       {items.map((item, index) => (
-        <li key={`${index}-${item.question}`}>
-          <details className="rounded-[var(--radius-sm)] bg-surface-raised px-4 py-3">
-            <summary className="cursor-pointer text-sm font-medium text-ink">
-              {item.question}
-            </summary>
-            <div className="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-ink-secondary whitespace-pre-wrap">
-              {item.answerOutline}
-            </div>
-          </details>
-        </li>
+        <details key={`${index}-${item.question}`}>
+          <summary>
+            <span>{item.question}</span>
+            <span className="chev" aria-hidden="true">
+              ›
+            </span>
+          </summary>
+          <div className="ans">
+            <Markdown className="prose">{item.answerOutline}</Markdown>
+          </div>
+        </details>
       ))}
-    </ul>
+    </div>
   );
 }

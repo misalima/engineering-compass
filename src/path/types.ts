@@ -55,7 +55,7 @@ export type PathTopic = {
   videos: PathVideo[];
   interviewQuestion: {
     question: string;
-    /** Portuguese "Dicas pra responder" verbatim when mapped; otherwise English hints. */
+    /** Interview answer tips (may be Portuguese even when the UI label is English). */
     tips: string;
   };
   followUps: PathFollowUp[];

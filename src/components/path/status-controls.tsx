@@ -10,31 +10,29 @@ const statuses: PathTopicStatus[] = ["not_started", "studying", "mastered"];
 export function StatusControls({
   topicId,
   status,
+  className,
 }: {
   topicId: string;
   status: PathTopicStatus;
+  className?: string;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
   return (
-    <div className="grid gap-2">
-      <p className="text-xs text-ink-muted">Status</p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Topic status">
+    <div className={className} style={{ marginLeft: "auto" }}>
+      <div className="seg" role="group" aria-label="Topic status">
         {statuses.map((value) => {
           const active = value === status;
           return (
             <button
               key={value}
               type="button"
-              disabled={pending || active}
-              className={`min-h-11 rounded-[var(--radius-sm)] px-3.5 text-sm transition ${
-                active
-                  ? "bg-accent font-bold text-accent-ink"
-                  : "border border-line-strong text-ink hover:bg-surface-active"
-              } disabled:opacity-60`}
+              disabled={pending}
+              aria-pressed={active}
               onClick={() => {
+                if (active) return;
                 setError(null);
                 startTransition(async () => {
                   const result = await setTopicStatusAction({
@@ -52,7 +50,7 @@ export function StatusControls({
         })}
       </div>
       {error ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm text-[var(--danger)]">
           {error}
         </p>
       ) : null}

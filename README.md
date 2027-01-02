@@ -51,7 +51,7 @@ Each topic is one TypeScript file under `src/path/topics/`. The ordered modules 
 4. `interviewQuestion` — `{ question, tips }` (English question; Portuguese “Dicas pra responder” verbatim when the topic maps to a sourced interview question).
 5. `followUps` — `{ question, answerOutline }[]` (collapsible on the page; leave `[]` until researched).
 6. `exercise` — Markdown hands-on task.
-7. `checklist` — 3–6 `{ id, label }` items defining “Mastered”.
+7. `checklist` — 3–8 `{ id, label }` items defining “Mastered”.
 
 Also set:
 

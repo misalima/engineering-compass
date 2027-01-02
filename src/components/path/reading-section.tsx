@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Markdown } from "@/components/markdown";
 import { readingChapters } from "@/path/reading";
 
@@ -10,37 +13,8 @@ function slugify(title: string) {
   );
 }
 
-export function ReadingSection({ reading }: { reading: string }) {
-  const chapters = readingChapters(reading);
-  if (!reading.trim()) return null;
-
-  return (
-    <div className="grid gap-5">
-      {chapters.length > 1 ? (
-        <nav
-          aria-label="Reading chapters"
-          className="rounded-[var(--radius-sm)] bg-surface-raised px-4 py-3"
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-ink-muted">
-            In this reading
-          </p>
-          <ol className="mt-2 grid gap-1">
-            {chapters.map((chapter) => (
-              <li key={chapter.id}>
-                <a
-                  href={`#${chapter.id}`}
-                  className="text-sm text-accent hover:text-accent-hover"
-                >
-                  {chapter.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      ) : null}
-      <ReadingMarkdown reading={reading} />
-    </div>
-  );
+function stripChapterNumber(title: string) {
+  return title.replace(/^\d+\.\s*/, "").trim();
 }
 
 function ReadingMarkdown({ reading }: { reading: string }) {
@@ -64,23 +38,122 @@ function ReadingMarkdown({ reading }: { reading: string }) {
   }
   if (current.title || current.body.trim()) blocks.push(current);
 
+  const chapterBlocks = blocks.filter((block) => block.title && block.id);
+  const total = chapterBlocks.length;
+
   return (
-    <div className="grid gap-6">
-      {blocks.map((block, index) =>
-        block.title && block.id ? (
-          <section key={block.id} className="grid gap-3">
-            <h3
-              id={block.id}
-              className="scroll-mt-24 font-display text-lg font-semibold tracking-tight"
-            >
-              {block.title.replace(/\*\*/g, "")}
-            </h3>
-            {block.body.trim() ? <Markdown>{block.body.trim()}</Markdown> : null}
-          </section>
-        ) : block.body.trim() ? (
-          <Markdown key={`intro-${index}`}>{block.body.trim()}</Markdown>
-        ) : null,
-      )}
+    <div>
+      {blocks.map((block, index) => {
+        if (block.title && block.id) {
+          const chapterIndex = chapterBlocks.findIndex((c) => c.id === block.id) + 1;
+          return (
+            <section key={block.id} id={block.id} className="chapter prose scroll-mt-36">
+              <div className="cnum">
+                Chapter {chapterIndex} of {total}
+              </div>
+              <h2>{stripChapterNumber(block.title.replace(/\*\*/g, ""))}</h2>
+              {block.body.trim() ? <Markdown className="prose">{block.body.trim()}</Markdown> : null}
+            </section>
+          );
+        }
+        if (block.body.trim()) {
+          return <Markdown key={`intro-${index}`} className="prose" >{block.body.trim()}</Markdown>;
+        }
+        return null;
+      })}
     </div>
   );
+}
+
+export function ReadingSection({
+  reading,
+  onActiveChapterChange,
+}: {
+  reading: string;
+  onActiveChapterChange?: (index: number) => void;
+}) {
+  const chapters = useMemo(() => readingChapters(reading), [reading]);
+
+  useEffect(() => {
+    if (!onActiveChapterChange || chapters.length === 0) return;
+    const elements = chapters
+      .map((chapter) => document.getElementById(chapter.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          const index = chapters.findIndex((c) => c.id === visible[0].target.id);
+          if (index >= 0) onActiveChapterChange(index);
+        }
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] },
+    );
+    for (const el of elements) observer.observe(el);
+    return () => observer.disconnect();
+  }, [chapters, onActiveChapterChange]);
+
+  if (!reading.trim()) return null;
+  return <ReadingMarkdown reading={reading} />;
+}
+
+export function ChapterRail({
+  chapters,
+  activeIndex,
+  after,
+}: {
+  chapters: { id: string; title: string }[];
+  activeIndex: number;
+  after?: ReactNode;
+}) {
+  if (chapters.length === 0) return null;
+  return (
+    <aside className="rail" aria-label="Chapters">
+      <h2>Chapters</h2>
+      <ol>
+        {chapters.map((chapter, index) => (
+          <li key={chapter.id}>
+            <a
+              href={`#${chapter.id}`}
+              className={
+                index === activeIndex ? "cur" : index < activeIndex ? "seen" : undefined
+              }
+              aria-current={index === activeIndex ? "location" : undefined}
+            >
+              {index + 1}. {stripChapterNumber(chapter.title)}
+            </a>
+          </li>
+        ))}
+      </ol>
+      {after ? <div className="after">{after}</div> : null}
+    </aside>
+  );
+}
+
+export function useReadingProgress(chapterCount: number, activeIndex: number) {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    function update() {
+      const scrolled = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = height > 0 ? scrolled / height : 0;
+      setProgress(Math.min(1, Math.max(0, ratio)));
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  const chapterProgress =
+    chapterCount > 0 ? (activeIndex + 1) / chapterCount : progress;
+  return Math.max(progress, chapterProgress * 0.15);
 }

@@ -1,56 +1,67 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { MainContentContainer } from "@/components/layout/main-content-container";
+import { signOut } from "@/auth";
 import { ThemeSelect } from "@/components/theme-select";
-import { PageHeader, Section } from "@/components/ui/page-header";
 import { parseTheme } from "@/lib/theme";
 
 export const metadata: Metadata = { title: "Settings" };
+
+function SignOut() {
+  return (
+    <form
+      action={async () => {
+        "use server";
+        await signOut({ redirectTo: "/login" });
+      }}
+    >
+      <button className="btn btn-secondary" type="submit">
+        Sign out
+      </button>
+    </form>
+  );
+}
 
 export default async function SettingsPage() {
   const cookieStore = await cookies();
   const theme = parseTheme(cookieStore.get("theme")?.value);
 
   return (
-    <MainContentContainer>
-      <PageHeader
-        title="Settings"
-        description="Appearance and exports for this private workspace."
-      />
-      <Section title="Appearance">
+    <main className="wrap">
+      <div className="path-head">
+        <div>
+          <h1>Settings</h1>
+          <p>Appearance and exports for this private workspace.</p>
+        </div>
+      </div>
+
+      <section className="block" style={{ marginTop: 12 }}>
+        <h2>Appearance</h2>
         <ThemeSelect initial={theme} />
-      </Section>
-      <Section title="Export">
-        <p className="mb-4 max-w-[60ch] text-sm text-ink-secondary">
-          Download the legacy compass data that still lives in the database:
-          assessments, study log, milestones, projects, and related history.
-          The new linear path starts from zero progress and is exported
-          separately below.
+      </section>
+
+      <section className="block">
+        <h2>Export</h2>
+        <p className="sub">
+          Download the legacy compass data that still lives in the database, or
+          export linear path progress separately.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="/export/json"
-            download
-            className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-line-strong px-4 text-sm font-semibold text-ink hover:bg-surface-active"
-          >
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <a className="btn btn-secondary" href="/export/json" download>
             Export old progress (JSON)
           </a>
-          <a
-            href="/export/markdown"
-            download
-            className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-line-strong px-4 text-sm font-semibold text-ink hover:bg-surface-active"
-          >
+          <a className="btn btn-secondary" href="/export/markdown" download>
             Export old progress (Markdown)
           </a>
-          <a
-            href="/export/path-json"
-            download
-            className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border border-line-strong px-4 text-sm font-semibold text-ink hover:bg-surface-active"
-          >
+          <a className="btn btn-secondary" href="/export/path-json" download>
             Export path progress (JSON)
           </a>
         </div>
-      </Section>
-    </MainContentContainer>
+      </section>
+
+      <section className="block">
+        <h2>Account</h2>
+        <SignOut />
+      </section>
+    </main>
   );
 }

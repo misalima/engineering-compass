@@ -19,19 +19,21 @@ describe("path catalog", () => {
     expect(getTopic("nestjs-di-scopes-lifecycle").sourceQuestion).toBe(4);
   });
 
-  it("ships topics as draft mini-courses with interview content and empty research lists", () => {
+  it("ships topics with interview content and a bounded checklist", () => {
     for (const topic of listTopics()) {
-      expect(topic.status).toBe("draft");
+      expect(["draft", "researched"]).toContain(topic.status);
       expect(topic.reading.trim().length).toBeGreaterThan(0);
-      expect(topic.sources).toEqual([]);
-      expect(topic.videos).toEqual([]);
-      expect(topic.followUps).toEqual([]);
       expect(topic.interviewQuestion.question.trim().length).toBeGreaterThan(0);
       expect(topic.checklist.length).toBeGreaterThanOrEqual(3);
+      expect(topic.checklist.length).toBeLessThanOrEqual(8);
+      if (topic.status === "draft") {
+        expect(topic.sources).toEqual([]);
+        expect(topic.videos).toEqual([]);
+        expect(topic.followUps).toEqual([]);
+      }
     }
     const q4 = getTopic("nestjs-di-scopes-lifecycle");
-    expect(q4.interviewQuestion.tips).toContain(
-      "por padrão, tudo no NestJS é **Singleton**",
-    );
+    expect(q4.status).toBe("researched");
+    expect(q4.interviewQuestion.tips.length).toBeGreaterThan(0);
   });
 });

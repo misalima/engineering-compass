@@ -9,6 +9,7 @@ function applyTheme(theme: Theme) {
   document.cookie = `theme=${theme}; path=/; max-age=31536000; samesite=lax`;
   if (theme === "system") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
+  window.dispatchEvent(new Event("theme-change"));
 }
 
 export function ThemeSelect({ initial }: { initial: Theme }) {
@@ -21,13 +22,18 @@ export function ThemeSelect({ initial }: { initial: Theme }) {
 
   return (
     <fieldset>
-      <legend className="mb-2 block text-xs font-semibold text-ink-secondary">Theme</legend>
-      <div className="flex flex-wrap gap-2">
+      <legend className="mb-2 block text-[15px] font-semibold text-[var(--ink-2)]">Theme</legend>
+      <div className="seg" role="radiogroup" aria-label="Theme">
         {THEMES.map((t) => (
-          <label key={t} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border px-3 text-sm ${theme === t ? "border-accent bg-surface-active text-ink" : "border-line-strong text-ink-muted hover:text-ink"}`}>
-            <input type="radio" name="theme" value={t} checked={theme === t} onChange={() => change(t)} className="accent-[var(--accent)]" />
+          <button
+            key={t}
+            type="button"
+            role="radio"
+            aria-checked={theme === t}
+            onClick={() => change(t)}
+          >
             {LABEL[t]}
-          </label>
+          </button>
         ))}
       </div>
     </fieldset>
