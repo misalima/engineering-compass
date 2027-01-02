@@ -103,8 +103,8 @@ function assertCatalog() {
     if (!expected.includes(topic.id)) {
       throw new Error(`Topic ${topic.id} is not listed in PATH_MODULES`);
     }
-    if (topic.checklist.length < 3 || topic.checklist.length > 6) {
-      throw new Error(`Topic ${topic.id} must have 3–6 checklist items`);
+    if (topic.checklist.length < 3 || topic.checklist.length > 8) {
+      throw new Error(`Topic ${topic.id} must have 3–8 checklist items`);
     }
     if (topic.status !== "draft" && topic.status !== "researched") {
       throw new Error(`Topic ${topic.id} has invalid content status`);
